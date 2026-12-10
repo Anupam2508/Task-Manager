@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>My Task Manager</h1>
+
+    <form id="taskForm">
+
+        <input
+            type="text"
+            id="taskInput"
+            placeholder="Enter your task..."
+        >
+
+        <select id="priorityInput">
+            <option value="Low">Low Priority</option>
+            <option value="Medium" selected>Medium Priority</option>
+            <option value="High">High Priority</option>
+        </select>
+
+        <input
+            type="date"
+        id="dueDateInput"
+        >
+
+        <button type="submit">Add Task</button>
+
+    </form>
+
+
+        <div class="stats">
+            <p>Total: <span id="totalTasks">0</span></p>
+            <p>Pending: <span id="pendingTasks">0</span></p>
+            <p>Completed: <span id="completedTasks">0</span></p>
+        </div>
+
+
+        <div class="filters">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search tasks..."
+        >
+
+        <select id="statusFilter">
+            <option value="All">All Tasks</option>
+            <option value="Pending">Pending</option>
+            <option value="Completed">Completed</option>
+        </select>
+
+        <select id="sortFilter">
+            <option value="default">Default Order</option>
+            <option value="high-low">High to Low Priority</option>
+            <option value="low-high">Low to High Priority</option>
+            <option value="due-date">Earliest Due Date</option>
+        </select>
+
+    </div>
+
+
+        <ul id="taskList"></ul>
+
+    </div>
+
+
+<!-- Edit Task Modal -->
+<dialog id="editDialog">
+
+    <form id="editForm">
+
+        <h2>Edit Task</h2>
+
+        <label for="editTitle">Task Title</label>
+        <input
+            type="text"
+            id="editTitle"
+            maxlength="100"
+            required
+        >
+
+        <label for="editPriority">Priority</label>
+        <select id="editPriority" required>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+        </select>
+
+        <label for="editDueDate">Due Date</label>
+        <input
+            type="date"
+            id="editDueDate"
+        >
+
+        <div class="edit-actions">
+            <button type="submit" class="save-btn">
+                Save Changes
+            </button>
+
+            <button type="button" id="cancelEdit" class="cancel-btn">
+                Cancel
+            </button>
+        </div>
+
+    </form>
+
+</dialog>
+
+
+    <script type="module" src="js/app.js"></script>
+
+</body>
+</html>
